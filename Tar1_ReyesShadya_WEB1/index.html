@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Northwind · Sistema de Gestión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       CABECERA
+       Contiene la marca y la navegación entre módulos.
+       Los botones de nav se generan dinámicamente por app.js.
+  ══════════════════════════════════════════════════════ -->
+  <header class="app-header">
+    <div class="header-brand">
+      <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#e8a020"/>
+        <path d="M8 22L16 10l8 12H8z" fill="#fff" opacity=".9"/>
+        <circle cx="16" cy="10" r="2.5" fill="#fff"/>
+      </svg>
+      <span class="brand-name">Northwind</span>
+      <span class="brand-tag">CRUD · MVC · MySQL</span>
+    </div>
+    <nav class="main-nav" id="mainNav"></nav>
+    <div class="db-status" id="dbStatus">
+      <span class="status-dot"></span>
+      <span class="status-label">Conectando…</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════
+       ÁREA PRINCIPAL
+       TableView inyecta aquí la tabla y toolbar.
+  ══════════════════════════════════════════════════════ -->
+  <main class="app-main" id="appMain">
+    <div class="loading-screen" id="loadingScreen">
+      <div class="spinner"></div>
+      <p>Cargando datos…</p>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════
+       MODAL GLOBAL
+       FormView lo abre/cierra para crear y editar registros.
+  ══════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Formulario</h2>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       TOAST — Notificación temporal de acciones
+  ══════════════════════════════════════════════════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCRIPTS — Orden MVC: Model → View → Controller → App
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- MODEL: definición de esquemas (columnas, campos de form) -->
+  <script src="js/models/schema.js"></script>
+
+  <!-- VIEW: renderizado de tabla y formulario modal -->
+  <script src="js/views/TableView.js"></script>
+  <script src="js/views/FormView.js"></script>
+
+  <!-- CONTROLLER: orquesta modelos, vistas y llamadas a la API -->
+  <script src="js/controllers/AppController.js"></script>
+
+  <!-- APP: punto de entrada, inicializa el controlador -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
